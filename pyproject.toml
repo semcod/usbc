@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "usbc"
-version = "0.1.0"
+version = "0.1.1"
 description = "See and use USB / USB-C peripherals: devices, Type-C ports, Power Delivery, alternate modes, USB4, and the Python library for each"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-authors = [{name = "Semcod"}]
+authors = [{name = "Semcod"}, {name = "Tom Sapletta",email = "tom@sapletta.com"}]
 keywords = ["usb", "usb-c", "type-c", "power-delivery", "usb-pd", "pdo", "displayport", "thunderbolt", "usb4", "sysfs", "hid", "uvc"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -27,7 +27,10 @@ serial = ["pyserial>=3.5"]
 hid = ["hidapi>=0.14"]
 libusb = ["pyusb>=1.2"]
 all = ["pyserial>=3.5", "hidapi>=0.14", "pyusb>=1.2", "flas"]
-dev = ["pytest>=8.0", "ruff>=0.4"]
+dev = ["pytest>=8.0", "ruff>=0.4",
+    "goal>=2.1.0; python_version >= '3.12'",
+    "costs>=0.1.53; python_version >= '3.9'",
+]
 
 [project.urls]
 Homepage = "https://github.com/semcod/usbc"
@@ -45,3 +48,16 @@ pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 140
+
+[tool.costs]
+# AI Cost tracking configuration
+badge = true
+update_readme = true
+readme_path = "README.md"
+default_model = "openrouter/qwen/qwen3-coder-next"
+analysis_mode = "byok"
+full_history = true
+max_commits = 500
+
+# Cost thresholds for badge colors (USD)
+badge_color_thresholds = { low = 1.0, medium = 5.0, high = 10.0, critical = 50.0 }
