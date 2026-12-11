@@ -61,7 +61,7 @@ class Library:
 #: The library to reach each kind of peripheral from Python (first = recommended).
 LIBRARIES: dict[str, tuple[Library, ...]] = {
     "cdc-acm": (Library("serial", "pyserial", "serial ports: dev boards, modems, GPS"),
-                Library("fla", "flas", "flash the firmware of the board behind the port")),
+                Library("flas", "flas", "flash the firmware of the board behind the port")),
     "hid": (Library("hid", "hidapi", "raw HID reports: keyboards, macro pads, sensors"),
             Library("evdev", "evdev", "Linux input events"),
             Library("fido2", "fido2", "FIDO2 / U2F security keys")),
@@ -77,7 +77,7 @@ LIBRARIES: dict[str, tuple[Library, ...]] = {
     "rndis": (Library("psutil", "psutil", "RNDIS tethering"),),
     "ptp": (Library("gphoto2", "gphoto2", "cameras and phones in PTP mode"),),
     "image": (Library("gphoto2", "gphoto2", "still-image devices"),),
-    "dfu": (Library("dfu-util", None, "DFU firmware update"), Library("fla", "flas", "flash any supported board")),
+    "dfu": (Library("dfu-util", None, "DFU firmware update"), Library("flas", "flas", "flash any supported board")),
     "billboard": (Library("usbc", "usbc", "a Billboard device means an alternate mode was NOT entered: `usbc doctor`"),),
     "vendor-specific": (Library("usb", "pyusb", "libusb access to any interface"),
                         Library("usb1", "libusb1", "asynchronous libusb")),

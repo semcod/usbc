@@ -50,7 +50,7 @@ usbc all               # everything as JSON
 
 | peripheral | library |
 |---|---|
-| serial / dev boards (CDC-ACM) | `pyserial`; flash the board with [`flas`](https://github.com/semcod/fla) |
+| serial / dev boards (CDC-ACM) | `pyserial`; flash the board with [`flas`](https://github.com/semcod/flas) |
 | keyboards, macro pads, sensors (HID) | `hidapi`, `evdev`; FIDO2 keys: `fido2` |
 | USB-C headsets, DACs, microphones (UAC) | `sounddevice` |
 | cameras, capture cards (UVC) | `opencv-python`, `linuxpy` |
