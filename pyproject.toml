@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "usbc"
-version = "0.1.1"
+version = "0.1.2"
 description = "See and use USB / USB-C peripherals: devices, Type-C ports, Power Delivery, alternate modes, USB4, and the Python library for each"
 readme = "README.md"
 requires-python = ">=3.11"
